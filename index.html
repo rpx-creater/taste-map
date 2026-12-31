@@ -249,7 +249,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231k"></script>
+<script src="data.js?v=20261231n"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -294,7 +294,7 @@
   PLACES.forEach(function (p, i) {
     const idx = i + 1;
     const pos = [p.lat, p.lng];
-    const m = L.marker(pos, { icon: pinIcon(idx, false, !p.lat, p.photos && p.photos[0]), zIndexOffset: 0 });
+    const m = L.marker(pos, { icon: pinIcon(idx, false, !p.lat, p.photos && p.photos[0] ? p.photos[0].replace('.jpg','_t.jpg') : ''), zIndexOffset: 0 });
     m.on('click', function (e) {
       if (document.body.classList.contains('editing')) return;
       openPlace(p.id);
@@ -323,7 +323,7 @@
       markers._photoMode = photoMode;
       Object.keys(markers).forEach(function (id) {
         var mk = markers[id];
-        mk.setIcon(pinIcon(mk._idx, mk._active, !mk._place.lat, mk._place.photos && mk._place.photos[0]));
+        mk.setIcon(pinIcon(mk._idx, mk._active, !mk._place.lat, mk._place.photos && mk._place.photos[0] ? mk._place.photos[0].replace('.jpg','_t.jpg') : ''));
       });
     }
   }
@@ -334,29 +334,41 @@
   if (bounds.isValid()) map.fitBounds(bounds, { padding: [70, 70], maxZoom: 12 });
 
 
-  // ---------- 背景音乐（点了才开始放；微信里禁止自动播放） ----------
+  // ---------- 背景音乐（点了才加载并播放，避免一进页面就下 10MB） ----------
   (function () {
     var btn = document.getElementById('musicBtn');
-    var audio = new Audio('music.mp3');
-    audio.loop = true;
-    audio.preload = 'auto';
-    audio.volume = 0.75;
+    var audio = null;
+    var playing = false;
+
+    btn.classList.add('ready');
 
     function mark(on) {
+      playing = on;
       btn.classList.toggle('on', on);
       btn.classList.toggle('playing', on);
       btn.textContent = on ? '♫' : '♪';
     }
 
-    // 文件存在性检查（不存在就不显示按钮）
-    fetch('music.mp3', { method: 'HEAD' }).then(function (r) {
-      if (r.ok) btn.classList.add('ready');
-    }).catch(function () {});
+    function ensureAudio() {
+      if (!audio) {
+        audio = new Audio('music.mp3');
+        audio.loop = true;
+        audio.preload = 'auto';
+        audio.volume = 0.75;
+      }
+      return audio;
+    }
 
     btn.addEventListener('click', function () {
-      if (audio.paused) {
-        audio.play().then(function () { mark(true); }).catch(function () { mark(false); });
-      } else {
+      if (!playing) {
+        var a = ensureAudio();
+        var p = a.play();
+        if (p && p.then) {
+          p.then(function () { mark(true); }).catch(function () { mark(false); });
+        } else {
+          mark(true);
+        }
+      } else if (audio) {
         audio.pause();
         mark(false);
       }
@@ -388,7 +400,8 @@
       var im = document.createElement('img');
       im.src = 'images/' + f;
       im.alt = alt + ' ' + (i + 1);
-      im.loading = i === 0 ? 'eager' : 'lazy';
+      im.loading = 'lazy';
+      im.decoding = 'async';
       s.appendChild(im);
       track.appendChild(s);
     });
@@ -456,11 +469,11 @@
     if (!p) return;
     if (activeId) {
       var old = markers[activeId];
-      if (old) { old._active = false; old.setIcon(pinIcon(old._idx, false, !old._place.lat, old._place.photos && old._place.photos[0])); }
+      if (old) { old._active = false; old.setIcon(pinIcon(old._idx, false, !old._place.lat, old._place.photos && old._place.photos[0] ? old._place.photos[0].replace('.jpg','_t.jpg') : '')); }
     }
     activeId = id;
     var mk = markers[id];
-    if (mk) { mk._active = true; mk.setIcon(pinIcon(mk._idx, true, !mk._place.lat, mk._place.photos && mk._place.photos[0])); }
+    if (mk) { mk._active = true; mk.setIcon(pinIcon(mk._idx, true, !mk._place.lat, mk._place.photos && mk._place.photos[0] ? mk._place.photos[0].replace('.jpg','_t.jpg') : '')); }
 
     if (mk) {
       map.panTo([p.lat, p.lng], { animate: true });
@@ -497,7 +510,7 @@
     li.innerHTML =
       '<div class="num">' + (i + 1) + '</div>' +
       '<div class="t"><b>' + escapeHtml(p.name) + '</b><small>' + escapeHtml((p.city || '') + (p.area ? ' · ' + p.area : '')) + '</small></div>' +
-      '<div class="th">' + (p.photo ? '<img src="images/' + p.photo + '" alt="">' : '') + '</div>';
+      '<div class="th">' + (p.photo ? '<img loading="lazy" src="images/' + (p.photo || '').replace('.jpg','_t.jpg') + '" alt="">' : '') + '</div>';
     li.addEventListener('click', function () {
       drawer.classList.remove('open');
       openPlace(p.id);
