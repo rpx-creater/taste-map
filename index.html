@@ -206,6 +206,7 @@
 </head>
 <body>
 <div id="map"></div>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
 
 <div class="topbar">
   <h1>我们吃过的 <span class="count" id="total">33</span> 家</h1>
@@ -249,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231q"></script>
+<script src="data.js?v=20261231r"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -334,13 +335,11 @@
   if (bounds.isValid()) map.fitBounds(bounds, { padding: [70, 70], maxZoom: 12 });
 
 
-  // ---------- 背景音乐（点了才加载并播放，避免一进页面就下 10MB） ----------
+  // ---------- 背景音乐 ----------
   (function () {
     var btn = document.getElementById('musicBtn');
-    var audio = null;
+    var audio = document.getElementById('bgm');
     var playing = false;
-
-    btn.classList.add('ready');
 
     function mark(on) {
       playing = on;
@@ -349,29 +348,27 @@
       btn.textContent = on ? '♫' : '♪';
     }
 
-    function ensureAudio() {
-      if (!audio) {
-        audio = new Audio('music.mp3');
-        audio.loop = true;
-        audio.preload = 'auto';
-        audio.volume = 0.75;
+    function start() {
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(function () { mark(true); }).catch(function (e) {
+          mark(false);
+          btn.title = '播放失败'; console.warn('music play failed', e);
+        });
+      } else {
+        mark(true);
       }
-      return audio;
     }
 
     btn.addEventListener('click', function () {
-      if (!playing) {
-        var a = ensureAudio();
-        var p = a.play();
-        if (p && p.then) {
-          p.then(function () { mark(true); }).catch(function () { mark(false); });
-        } else {
-          mark(true);
-        }
-      } else if (audio) {
-        audio.pause();
-        mark(false);
-      }
+      if (!playing) start();
+      else { audio.pause(); mark(false); }
+    });
+
+    audio.addEventListener('play', function () { mark(true); });
+    audio.addEventListener('pause', function () { mark(false); });
+    audio.addEventListener('error', function () {
+      btn.title = '音乐加载失败'; console.warn('music load error');
     });
   })();
 
