@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232e"></script>
+<script src="data.js?v=20261232f"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -348,7 +348,7 @@
     lastPinClick = now;
     var idx = parseInt(wrap.getAttribute('data-pid'), 10);
     var place = PLACES[idx - 1];
-    if (place) { try { openPlace(place.id); } catch (err) { window.__ope = String(err); console.warn('openPlace failed', err); } }
+    if (place) openPlace(place.id);
   }, true);
   updateZoomClass();
   var bounds = L.latLngBounds([]);
@@ -475,7 +475,6 @@
     sheet.classList.add('open');
     sheet.style.transform = 'translateY(0)';
     sheet.style.display = 'flex';
-    window.__sheetOpen = true;
     sheetOpen = true;
     // 某些浏览器在 setIcon 后会重排，下一帧再确保一次
     requestAnimationFrame(function () { sheet.classList.add('open'); sheet.style.transform = 'translateY(0)'; });
@@ -485,7 +484,6 @@
     sheet.classList.remove('open');
     sheet.style.transform = '';
     sheet.style.display = '';
-    window.__sheetOpen = false;
     sheetOpen = false;
   });
 
