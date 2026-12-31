@@ -403,12 +403,13 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261233d"></script>
+<script src="data.js?v=20261233e"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
   const sheet = document.getElementById('sheet');
   let sheetOpen = false;
+  var lastOpenAt = 0;
   const AMAP_KEY = window.AMAP_WEB_KEY || '';
 
   // ---------- 地图 ----------
@@ -777,6 +778,7 @@
     q.textContent = p.quote || '（还没写一句话）';
     q.className = 'quote' + (p.quote ? '' : ' empty');
 
+    lastOpenAt = Date.now();
     sheet.classList.add('open');
     sheet.style.transform = 'translateY(0)';
     sheet.style.display = 'flex';
@@ -804,11 +806,10 @@
     if (!t || !t.closest) return;
     if (t.closest('#closeSheet')) closeSheet();
   }, true);
-  // 点地图空白处也可关闭卡片（点标记不算空白，不能把刚打开的卡片关掉）
-  map.on('click', function (e) {
+  // 点地图空白处也可关闭卡片（刚点过标记的话不算空白，不能把刚打开的卡片关掉）
+  map.on('click', function () {
     if (!sheetOpen) return;
-    var t = e.originalEvent && e.originalEvent.target;
-    if (t && t.closest && t.closest('.leaflet-marker-icon')) return;
+    if (Date.now() - lastOpenAt < 500) return;
     closeSheet();
   });
 
