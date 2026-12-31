@@ -119,33 +119,14 @@
     background:linear-gradient(to bottom, rgba(253,246,234,.98), rgba(253,246,234,.86) 62%, rgba(253,246,234,0));
   }
   .topbar h1{
-    font-size:19px;letter-spacing:.04em;
-    background:linear-gradient(90deg,#c62f22,#e2703a 45%,#d4a23c);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-size:15.5px;letter-spacing:.01em;
+    color:#8e1c12;font-weight:700;
   }
-  .topbar h1 .count{color:#c62f22;font-size:22px}
-  .topbar p{color:var(--muted)}
   /* 顶部红金飘带 */
   .topbar::before{
     content:'';position:absolute;left:0;right:0;top:0;height:5px;
     background:linear-gradient(90deg,#c62f22,#e2703a 30%,#d4a23c 50%,#e2703a 70%,#c62f22);
   }
-  /* 灯笼 */
-  .lanterns{position:fixed;top:0;left:0;right:0;height:0;z-index:940;pointer-events:none}
-  .lantern{
-    position:absolute;top:0;width:26px;height:34px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#ff8a5c,#e0352a 55%,#9e1a10);
-    box-shadow:0 0 12px rgba(226,53,42,.5), inset 0 -6px 8px rgba(0,0,0,.18);
-    animation:lanternSway 3.2s ease-in-out infinite alternate;
-    transform-origin:50% -6px;
-  }
-  .lantern::before{content:'';position:absolute;left:50%;top:-8px;width:1.5px;height:8px;background:#d4a23c;transform:translateX(-50%)}
-  .lantern::after{content:'';position:absolute;left:50%;bottom:-7px;width:2px;height:7px;background:#d4a23c;transform:translateX(-50%)}
-  .lantern.l1{left:12px;animation-delay:.1s}
-  .lantern.l2{left:52px;top:6px;transform:scale(.82);animation-delay:.8s}
-  .lantern.l3{right:12px;animation-delay:.5s}
-  .lantern.l4{right:52px;top:6px;transform:scale(.82);animation-delay:1.2s}
-  @keyframes lanternSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
   /* 金粉飘落 */
   .snow-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
   .snow-layer i{
@@ -287,12 +268,10 @@
 <div id="map"></div>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 
-<div class="lanterns"><div class="lantern l1"></div><div class="lantern l2"></div><div class="lantern l3"></div><div class="lantern l4"></div></div>
 <div class="snow-layer" id="snowLayer"></div>
 
 <div class="topbar">
-  <h1>我们吃过的 <span class="count" id="total">33</span> 家</h1>
-  <p>2026 · 点地图上的标记，看看我们去过的地方</p>
+  <h1>2026 · 点地图上的标记，看看我们去过的地方</h1>
 </div>
 
 <button class="listbtn" id="openList">☰ 全部地方</button>
@@ -332,7 +311,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232n"></script>
+<script src="data.js?v=20261232p"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
