@@ -114,7 +114,7 @@
   .sheet.open{transform:translateY(0)}
   .sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:10px auto 4px;flex:0 0 auto}
   .sheet .close{
-    position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;
+    position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;z-index:20;
     border:none;background:rgba(27,26,23,.08);color:var(--ink);font-size:18px;line-height:1;cursor:pointer
   }
   .sheet-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 18px 22px}
@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232f"></script>
+<script src="data.js?v=20261232g"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -480,12 +480,24 @@
     requestAnimationFrame(function () { sheet.classList.add('open'); sheet.style.transform = 'translateY(0)'; });
   }
 
-  document.getElementById('closeSheet').addEventListener('click', function () {
+  function closeSheet() {
     sheet.classList.remove('open');
     sheet.style.transform = '';
     sheet.style.display = '';
     sheetOpen = false;
+  }
+  document.getElementById('closeSheet').addEventListener('click', function (e) {
+    e.stopPropagation();
+    closeSheet();
   });
+  // 点击兜底：某些浏览器里上面那个监听可能被 Leaflet 的事件吃掉，这里再兜一层
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#closeSheet')) closeSheet();
+  }, true);
+  // 点地图空白处也可关闭卡片
+  map.on('click', function () { if (sheetOpen) closeSheet(); });
 
   // ---------- 列表 ----------
   const drawer = document.getElementById('drawer');
