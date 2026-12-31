@@ -890,8 +890,7 @@ window.__steps=window.__steps.concat('编辑前');
   }
 })();
 
-} catch(err) { document.title = 'ERR %s @ ' + (window.__steps||[]).join('>') + ' :: ' + (err.stack||'').split('
-')[1]; }
+} catch(err) { document.title = 'ERR ' + (window.__steps||[]).join('>') + ' :: ' + err.message; }
 </script>
 <script>
 // 背景音乐（独立脚本，避免受主脚本影响）
