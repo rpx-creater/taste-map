@@ -250,10 +250,12 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232d"></script>
+<script src="data.js?v=20261232e"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
+  const sheet = document.getElementById('sheet');
+  let sheetOpen = false;
   const AMAP_KEY = window.AMAP_WEB_KEY || '';
 
   // ---------- 地图 ----------
@@ -440,8 +442,6 @@
   }
 
   // ---------- 卡片 ----------
-  const sheet = document.getElementById('sheet');
-  let sheetOpen = false;
 
   function openPlace(id) {
     const p = PLACES.find(function (x) { return x.id === id; });
