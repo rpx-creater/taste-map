@@ -65,12 +65,12 @@ window.PLACES = [
   },
   {
     "id": "p05",
-    "name": "Spirit CAVE 息下塑",
-    "area": "广州",
+    "name": "90 Seconds",
+    "area": "深圳福田星河COCO Park",
     "city": "广州",
-    "lat": 23.110325,
-    "lng": 113.257725,
-    "fullAddress": "广州市越秀区长堤大马路169号",
+    "lat": 22.53317,
+    "lng": 114.05406,
+    "fullAddress": "深圳市福田区福华三路268号星河COCO Park一期L1 90 Seconds",
     "photos": [
       "p05_1.jpg",
       "p05_2.jpg",
@@ -81,12 +81,12 @@ window.PLACES = [
   },
   {
     "id": "p06",
-    "name": "90 Seconds",
-    "area": "深圳福田星河COCO Park",
+    "name": "去茶山",
+    "area": "深圳大运天地",
     "city": "深圳",
-    "lat": 22.53317,
-    "lng": 114.05406,
-    "fullAddress": "深圳市福田区福华三路268号星河COCO Park一期L1",
+    "lat": 22.695143,
+    "lng": 114.219579,
+    "fullAddress": "深圳市龙岗区大运天地南区 去茶山",
     "photos": [
       "p06_1.jpg",
       "p06_2.jpg"
@@ -96,12 +96,12 @@ window.PLACES = [
   },
   {
     "id": "p07",
-    "name": "去茶山",
-    "area": "深圳大运天地",
+    "name": "Spirit CAVE 息下塑",
+    "area": "广州",
     "city": "深圳",
-    "lat": 22.695143,
-    "lng": 114.219579,
-    "fullAddress": "深圳市龙岗区大运天地南区 去茶山",
+    "lat": 23.110325,
+    "lng": 113.257725,
+    "fullAddress": "广州市越秀区长堤大马路169号",
     "photos": [
       "p07_1.jpg",
       "p07_2.jpg"
@@ -479,11 +479,11 @@ window.PLACES = [
   {
     "id": "p32",
     "name": "裕莲茶楼",
-    "area": "广州·聚龙湾太古里店",
+    "area": "广州·天环广场店",
     "city": "广州",
-    "lat": 23.090536,
-    "lng": 113.245296,
-    "fullAddress": "广州市荔湾区芳村大道东146-2号 聚龙湾太古里 裕莲茶楼",
+    "lat": 23.132117,
+    "lng": 113.325186,
+    "fullAddress": "广州市天河区天河路天环广场B1层B160号 裕莲茶楼",
     "photos": [
       "p32_1.jpg",
       "p32_2.jpg"
@@ -494,11 +494,11 @@ window.PLACES = [
   {
     "id": "p33",
     "name": "裕莲茶楼",
-    "area": "广州·天环广场店",
+    "area": "广州·聚龙湾太古里店",
     "city": "广州",
-    "lat": 23.132117,
-    "lng": 113.325186,
-    "fullAddress": "广州市天河区天河路天环广场B1层B160号 裕莲茶楼",
+    "lat": 23.090536,
+    "lng": 113.245296,
+    "fullAddress": "广州市荔湾区芳村大道东146-2号 聚龙湾太古里 裕莲茶楼",
     "photos": [
       "p33_1.jpg"
     ],
