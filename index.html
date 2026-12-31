@@ -231,7 +231,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231i"></script>
+<script src="data.js?v=20261231j"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -299,24 +299,17 @@
     if (document.body.getAttribute('data-z') !== cls) {
       document.body.setAttribute('data-z', cls);
     }
-    // 放大后把标记图锚点对齐中心（圆形照片针），避免偏移
-    if (cls === 'photo') {
+    // 仅在“是否显示照片”这一状态真正变化时才重建图标，避免缩放时反复 setIcon 卡住地图
+    var photoMode = (cls === 'photo');
+    if (markers._photoMode !== photoMode) {
+      markers._photoMode = photoMode;
       Object.keys(markers).forEach(function (id) {
         var mk = markers[id];
-        if (mk._photoMode) return;
-        mk._photoMode = true;
         mk.setIcon(pinIcon(mk._idx, mk._active, !mk._place.lat, mk._place.photos && mk._place.photos[0]));
       });
-    } else if (markers._anchorRestored !== cls) {
-      Object.keys(markers).forEach(function (id) {
-        var mk = markers[id];
-        mk._photoMode = false;
-        mk.setIcon(pinIcon(mk._idx, mk._active, !mk._place.lat, mk._place.photos && mk._place.photos[0]));
-      });
-      markers._anchorRestored = cls;
     }
   }
-  map.on('zoomend zoom zoomstart', updateZoomClass);
+  map.on('zoomend', updateZoomClass);
   updateZoomClass();
   var bounds = L.latLngBounds([]);
   PLACES.forEach(function (p) { if (p.lat) bounds.extend([p.lat, p.lng]); });
