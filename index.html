@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232g"></script>
+<script src="data.js?v=20261232h"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -477,13 +477,16 @@
     sheet.style.display = 'flex';
     sheetOpen = true;
     // 某些浏览器在 setIcon 后会重排，下一帧再确保一次
-    requestAnimationFrame(function () { sheet.classList.add('open'); sheet.style.transform = 'translateY(0)'; });
+    // 不再用 rAF 重设（会导致关闭后又被打开），改由 CSS 过渡自然生效
   }
 
   function closeSheet() {
     sheet.classList.remove('open');
     sheet.style.transform = '';
     sheet.style.display = '';
+    sheet.style.transition = 'none';
+    void sheet.offsetWidth;
+    sheet.style.transition = '';
     sheetOpen = false;
   }
   document.getElementById('closeSheet').addEventListener('click', function (e) {
