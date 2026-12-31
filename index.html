@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231t"></script>
+<script src="data.js?v=20261231u"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -564,9 +564,7 @@
       }
     }
 
-    window.__clicked = 0;
     btn.addEventListener('click', function () {
-      window.__clicked++;
       if (!playing) start();
       else { audio.pause(); mark(false); }
     });
