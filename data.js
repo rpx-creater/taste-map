@@ -107,7 +107,7 @@ window.PLACES = [
       "p07_2.jpg"
     ],
     "photo": "p07_1.jpg",
-    "quote": "再见广州"
+    "quote": "我们上一次吃甜品是什么时候了"
   },
   {
     "id": "p08",
@@ -124,7 +124,7 @@ window.PLACES = [
       "p08_4.jpg"
     ],
     "photo": "p08_1.jpg",
-    "quote": "好多拍谷子的小妹妹"
+    "quote": "再见广州"
   },
   {
     "id": "p09",
@@ -140,7 +140,7 @@ window.PLACES = [
       "p09_3.jpg"
     ],
     "photo": "p09_1.jpg",
-    "quote": "多人了"
+    "quote": "好多拍谷子的小妹妹"
   },
   {
     "id": "p10",
@@ -156,7 +156,7 @@ window.PLACES = [
       "p10_3.jpg"
     ],
     "photo": "p10_1.jpg",
-    "quote": "人太多分开了有懂的吗"
+    "quote": "多人了"
   },
   {
     "id": "p11",
@@ -171,7 +171,7 @@ window.PLACES = [
       "p11_2.jpg"
     ],
     "photo": "p11_1.jpg",
-    "quote": "股票赚钱了就请客，这是好罗刑"
+    "quote": "人太多分开了有懂的吗"
   },
   {
     "id": "p12",
@@ -186,7 +186,7 @@ window.PLACES = [
       "p12_2.jpg"
     ],
     "photo": "p12_1.jpg",
-    "quote": "吃的那么辣还要敲打我"
+    "quote": "股票赚钱了就请客，这是好罗刑"
   },
   {
     "id": "p13",
@@ -201,7 +201,7 @@ window.PLACES = [
       "p13_2.jpg"
     ],
     "photo": "p13_1.jpg",
-    "quote": "美味无需多言"
+    "quote": "吃的那么辣还要敲打我"
   },
   {
     "id": "p14",
@@ -216,7 +216,7 @@ window.PLACES = [
       "p14_2.jpg"
     ],
     "photo": "p14_1.jpg",
-    "quote": "除了环境一无是处"
+    "quote": "美味无需多言"
   },
   {
     "id": "p15",
@@ -230,7 +230,7 @@ window.PLACES = [
       "p15_1.jpg"
     ],
     "photo": "p15_1.jpg",
-    "quote": "哎呀念叨了一年也是吃上了"
+    "quote": "除了环境一无是处"
   },
   {
     "id": "p16",
@@ -244,7 +244,7 @@ window.PLACES = [
       "p16_1.jpg"
     ],
     "photo": "p16_1.jpg",
-    "quote": "这就是罗刑的日常吗"
+    "quote": "哎呀念叨了一年也是吃上了"
   },
   {
     "id": "p17",
@@ -259,7 +259,7 @@ window.PLACES = [
       "p17_2.jpg"
     ],
     "photo": "p17_1.jpg",
-    "quote": "同居"
+    "quote": "这就是罗刑的日常吗"
   },
   {
     "id": "p18",
@@ -274,7 +274,7 @@ window.PLACES = [
       "p18_2.jpg"
     ],
     "photo": "p18_1.jpg",
-    "quote": "吃好多次了喵"
+    "quote": "同居"
   },
   {
     "id": "p19",
@@ -289,7 +289,7 @@ window.PLACES = [
       "p19_2.jpg"
     ],
     "photo": "p19_1.jpg",
-    "quote": "吃完就让我冒雨骑电动车回去还没头盔你也是扫了"
+    "quote": "吃好多次了喵"
   },
   {
     "id": "p20",
@@ -304,7 +304,7 @@ window.PLACES = [
       "p20_2.jpg"
     ],
     "photo": "p20_1.jpg",
-    "quote": "多少个夜晚你都记得吗"
+    "quote": "吃完就让我冒雨骑电动车回去还没头盔你也是扫了"
   },
   {
     "id": "p21",
@@ -320,7 +320,7 @@ window.PLACES = [
       "p21_3.jpg"
     ],
     "photo": "p21_1.jpg",
-    "quote": "难吃"
+    "quote": "多少个夜晚你都记得吗"
   },
   {
     "id": "p22",
@@ -334,7 +334,7 @@ window.PLACES = [
       "p22_1.jpg"
     ],
     "photo": "p22_1.jpg",
-    "quote": "总算有一家是你挑的了我嘞个豆"
+    "quote": "难吃"
   },
   {
     "id": "p23",
@@ -350,7 +350,7 @@ window.PLACES = [
       "p23_3.jpg"
     ],
     "photo": "p23_1.jpg",
-    "quote": "凑合着吃吧"
+    "quote": "总算有一家是你挑的了我嘞个豆"
   },
   {
     "id": "p24",
@@ -365,7 +365,7 @@ window.PLACES = [
       "p24_2.jpg"
     ],
     "photo": "p24_1.jpg",
-    "quote": "还好是月初不然就破产了"
+    "quote": "凑合着吃吧"
   },
   {
     "id": "p25",
@@ -380,7 +380,7 @@ window.PLACES = [
       "p25_2.jpg"
     ],
     "photo": "p25_1.jpg",
-    "quote": "吃饭的时候私联差点被发现了你自己品"
+    "quote": "还好是月初不然就破产了"
   },
   {
     "id": "p26",
@@ -395,7 +395,7 @@ window.PLACES = [
       "p26_2.jpg"
     ],
     "photo": "p26_1.jpg",
-    "quote": "不用钱的星巴克真好喝"
+    "quote": "吃饭的时候私联差点被发现了你自己品"
   },
   {
     "id": "p27",
@@ -410,7 +410,7 @@ window.PLACES = [
       "p27_2.jpg"
     ],
     "photo": "p27_1.jpg",
-    "quote": "有人用学生优惠赚了两百块请客了"
+    "quote": "不用钱的星巴克真好喝"
   },
   {
     "id": "p28",
@@ -426,7 +426,7 @@ window.PLACES = [
       "p28_3.jpg"
     ],
     "photo": "p28_1.jpg",
-    "quote": "每次不知道吃啥就拉我来这A钱"
+    "quote": "有人用学生优惠赚了两百块请客了"
   },
   {
     "id": "p29",
@@ -443,7 +443,7 @@ window.PLACES = [
       "p29_4.jpg"
     ],
     "photo": "p29_1.jpg",
-    "quote": "佛山的甜品店也要我找你是不是扫了"
+    "quote": "每次不知道吃啥就拉我来这A钱"
   },
   {
     "id": "p30",
@@ -459,7 +459,7 @@ window.PLACES = [
       "p30_3.jpg"
     ],
     "photo": "p30_1.jpg",
-    "quote": "我的存店"
+    "quote": "佛山的甜品店也要我找你是不是扫了"
   },
   {
     "id": "p31",
@@ -474,7 +474,7 @@ window.PLACES = [
       "p31_2.jpg"
     ],
     "photo": "p31_1.jpg",
-    "quote": "等了3个小时我不行了"
+    "quote": "我的存店"
   },
   {
     "id": "p32",
@@ -489,7 +489,7 @@ window.PLACES = [
       "p32_2.jpg"
     ],
     "photo": "p32_1.jpg",
-    "quote": "好像那天的晚霞让人驻足，回忆也是"
+    "quote": "等了3个小时我不行了"
   },
   {
     "id": "p33",
@@ -503,6 +503,6 @@ window.PLACES = [
       "p33_1.jpg"
     ],
     "photo": "p33_1.jpg",
-    "quote": ""
+    "quote": "好像那天的晚霞让人驻足，回忆也是"
   }
 ];
