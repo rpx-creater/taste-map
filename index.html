@@ -218,7 +218,7 @@
 
 <div class="sheet" id="sheet">
   <div class="grab"></div>
-  <button class="close" id="closeSheet" aria-label="关闭">×</button>
+  <button class="close" id="closeSheet" aria-label="关闭" onclick="document.getElementById('sheet').classList.remove('open');document.getElementById('sheet').style.transform='';document.getElementById('sheet').style.display='';">×</button>
   <div class="sheet-body">
     <div class="photo" id="photo"></div>
     <h2 class="name" id="pname"></h2>
@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232i"></script>
+<script src="data.js?v=20261232j"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
