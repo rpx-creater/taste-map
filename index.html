@@ -157,10 +157,85 @@
   .listbtn{background:linear-gradient(180deg,#fffdf8,#fff3dd);border:1px solid rgba(212,162,60,.7);color:#8e1c12;font-weight:700}
   .listbtn:active{background:#ffe9c9}
   .quote{border-left-color:#d4a23c}
-  .navrow a.primary{background:linear-gradient(135deg,#e0352a,#c62f22);border-color:#c62f22}
   .musicbtn{border:1px solid rgba(212,162,60,.7);background:linear-gradient(180deg,#fffdf8,#fff3dd);color:#8e1c12}
   .musicbtn.on{background:linear-gradient(135deg,#e0352a,#c62f22);border-color:#c62f22;color:#fff}
   .name{color:#8e1c12}
+
+
+  /* ===== 彩蛋玩法按钮（在音乐按钮上方） ===== */
+  .eggbtn{
+    position:fixed;right:14px;bottom:calc(136px + env(safe-area-inset-bottom));z-index:960;
+    width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(212,162,60,.7);background:linear-gradient(180deg,#fffdf8,#fff3dd);
+    box-shadow:0 6px 20px rgba(0,0,0,.16);color:#8e1c12;font-size:22px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center
+  }
+  .eggbtn:active{transform:scale(.95)}
+
+  /* 彩蛋玩法面板 */
+  .eggpanel{
+    position:fixed;inset:0;z-index:1400;display:none;
+    background:rgba(42,26,20,.55);backdrop-filter:blur(3px);
+    align-items:center;justify-content:center;padding:24px
+  }
+  .eggpanel.open{display:flex}
+  .eggpanel .box{
+    width:100%;max-width:330px;border-radius:18px;padding:20px 18px 16px;
+    background:linear-gradient(180deg,#fffaf0,#fdf3e2);
+    border:1px solid rgba(212,162,60,.6);box-shadow:0 18px 50px rgba(0,0,0,.35);
+    position:relative
+  }
+  .eggpanel h3{margin:0 0 10px;font-size:17px;color:#8e1c12}
+  .eggpanel ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.85;color:#3a241c}
+  .eggpanel .status{margin:12px 0 0;font-size:12.5px;color:rgba(42,26,20,.55)}
+  .eggpanel .ok{
+    display:block;margin:14px auto 0;padding:10px 26px;border:none;border-radius:999px;
+    background:linear-gradient(135deg,#e0352a,#c62f22);color:#fff;font-size:14px;font-weight:700;cursor:pointer
+  }
+
+  /* 彩蛋触发弹层 + 烟花 */
+  .eggmodal{
+    position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;
+    background:rgba(28,16,12,.62);backdrop-filter:blur(3px);padding:22px
+  }
+  .eggmodal.open{display:flex}
+  .eggmodal .card{
+    position:relative;width:100%;max-width:320px;border-radius:20px;padding:26px 20px 20px;
+    background:linear-gradient(180deg,#fffaf0,#fdf1de);
+    border:1px solid rgba(212,162,60,.7);box-shadow:0 20px 60px rgba(0,0,0,.4);
+    text-align:center;overflow:hidden
+  }
+  .eggmodal h3{margin:0 0 10px;font-size:17px;color:#8e1c12;letter-spacing:.02em}
+  .eggmodal .reward{font-size:15px;line-height:1.7;color:#3a241c;margin:0 0 6px}
+  .eggmodal .third{
+    margin:10px 0 0;font-size:13px;color:#c62f22;font-weight:700;display:none
+  }
+  .eggmodal .third.show{display:block}
+  .eggmodal .ok{
+    display:block;margin:16px auto 0;padding:10px 30px;border:none;border-radius:999px;
+    background:linear-gradient(135deg,#e0352a,#c62f22);color:#fff;font-size:14px;font-weight:700;cursor:pointer
+  }
+  /* 烟花 */
+  .fw{position:absolute;left:50%;top:26%;width:0;height:0;pointer-events:none}
+  .fw i{
+    position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;
+    opacity:0;transform:translate(-50%,-50%);
+    animation:fwBurst 1.5s ease-out forwards
+  }
+  @keyframes fwBurst{
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}
+    60%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.3)}
+  }
+  .fw i.trail{width:3px;height:3px;border-radius:50%}
+
+  /* 彩蛋飞走提示 */
+  .toast{
+    position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+    z-index:1600;background:rgba(28,16,12,.88);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;
+    opacity:0;transition:opacity .25s ease, transform .25s ease;pointer-events:none;white-space:nowrap
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* 底部卡片 */
   .sheet{
@@ -211,13 +286,6 @@
     color:var(--ink)
   }
   .quote.empty{color:var(--muted);font-style:italic;border-left-color:var(--line)}
-  .navrow{display:flex;gap:10px;flex-wrap:wrap}
-  .navrow a{
-    flex:1;min-width:110px;text-align:center;text-decoration:none;
-    padding:11px 8px;border-radius:12px;font-size:13.5px;font-weight:600;
-    border:1px solid var(--line);color:var(--ink);background:#fff
-  }
-  .navrow a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
 
   /* 列表抽屉 */
   .drawer{
@@ -277,6 +345,34 @@
 <button class="listbtn" id="openList">☰ 全部地方</button>
 <button class="musicbtn ready" id="musicBtn" aria-label="背景音乐">♪</button>
 
+
+<button class="eggbtn" id="eggBtn" aria-label="彩蛋玩法">🎁</button>
+
+<div class="eggpanel" id="eggPanel">
+  <div class="box">
+    <h3>彩蛋玩法</h3>
+    <ol>
+      <li>地图上藏着 <b>3 个彩蛋</b>，它们长得和普通标记一模一样，都躲在标记密集的地方。</li>
+      <li>点开彩蛋会放一朵烟花，并告诉你得到了什么。</li>
+      <li>三个彩蛋里<b>只能触发两个</b>；触发第二个之后，第三个就会飞走咯。</li>
+    </ol>
+    <p class="status" id="eggStatus">已发现的彩蛋：0 / 2</p>
+    <button class="ok" id="eggPanelClose">知道了</button>
+  </div>
+</div>
+
+<div class="eggmodal" id="eggModal">
+  <div class="card">
+    <div class="fw" id="fw"></div>
+    <h3>恭喜你发现了彩蛋</h3>
+    <p class="reward" id="eggReward"></p>
+    <p class="third" id="eggThird">第三个彩蛋飞走咯</p>
+    <button class="ok" id="eggModalClose">收下啦</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <div class="sheet" id="sheet">
   <div class="grab"></div>
   <button class="close" id="closeSheet" aria-label="关闭" onclick="document.getElementById('sheet').classList.remove('open');document.getElementById('sheet').style.transform='';document.getElementById('sheet').style.display='';">×</button>
@@ -285,10 +381,6 @@
     <h2 class="name" id="pname"></h2>
     <p class="area" id="parea"></p>
     <p class="quote" id="pquote"></p>
-    <div class="navrow">
-      <a class="primary" id="navAmap" target="_blank" rel="noopener">高德导航</a>
-      <a id="navBaidu" target="_blank" rel="noopener">百度地图</a>
-    </div>
   </div>
 </div>
 
@@ -311,7 +403,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232p"></script>
+<script src="data.js?v=20261233b"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -367,6 +459,161 @@
     m._place = p;
     m._idx = idx;
     markers[p.id] = m;
+  });
+
+
+  // ================= 彩蛋 =================
+  // 3 个彩蛋藏在标记密集处，外观与普通标记一致；只能触发 2 个，第 2 个触发后第 3 个飞走。
+  var EGGS = [
+    { id: 'eggA', num: 27, lat: 23.10372, lng: 113.29405, thumb: 'p27_1_t.jpg',
+      reward: '此标记三公里内随意挑一家店，请你喝一次咖啡。' },
+    { id: 'eggB', num: 16, lat: 23.12618, lng: 113.25995, thumb: 'p16_1_t.jpg',
+      reward: '一个真心话。' },
+    { id: 'eggC', num: 32, lat: 23.13205, lng: 113.32460, thumb: 'p32_1_t.jpg',
+      reward: '一个你可以留一年的愿望。' }
+  ];
+  var EGG_KEY = 'taste-map-eggs-v1';
+  var eggFound = [];
+  try { eggFound = JSON.parse(localStorage.getItem(EGG_KEY) || '[]'); } catch (e) { eggFound = []; }
+
+  function eggIcon(num, thumb, eggId) {
+    var th = thumb ? '<div class="thumb" style="background-image:url(\'images/' + thumb + '\')"></div>' : '';
+    return L.divIcon({
+      className: '',
+      html: '<div class="pin-wrap" data-egg="' + eggId + '"><div class="pin' + (thumb ? '' : ' noimg') + '"><span>' + num + '</span>' + th + '</div></div>',
+      iconSize: [30, 42],
+      iconAnchor: [15, 42]
+    });
+  }
+
+  var eggMarkers = {};
+  EGGS.forEach(function (eg) {
+    if (eggFound.indexOf(eg.id) >= 0) return;   // 已触发的就不再显示
+    var em = L.marker([eg.lat, eg.lng], { icon: eggIcon(eg.num, eg.thumb, eg.id), zIndexOffset: 0 });
+    em.on('click', function (e) { onEggClick(eg.id); });
+    em.addTo(map);
+    eggMarkers[eg.id] = em;
+  });
+
+  var toastTimer = null;
+  function toast(text) {
+    var t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function updateEggStatus() {
+    var st = document.getElementById('eggStatus');
+    if (st) st.textContent = '已发现的彩蛋：' + Math.min(eggFound.length, 2) + ' / 2';
+  }
+  updateEggStatus();
+
+  function flyAway(eggId) {
+    var em = eggMarkers[eggId];
+    if (!em) return;
+    var el = em.getElement();
+    if (el) {
+      el.style.transition = 'transform 1.1s cubic-bezier(.3,-.3,.6,1), opacity 1.1s ease';
+      el.style.opacity = '0';
+      el.style.transform += ' translate(120px, -180px) scale(.4)';
+    }
+    setTimeout(function () { try { map.removeLayer(em); } catch (e) {} }, 1150);
+    delete eggMarkers[eggId];
+  }
+
+  function burstFireworks() {
+    var fw = document.getElementById('fw');
+    fw.innerHTML = '';
+    var colors = ['#ffd166', '#ff6b57', '#ff9f1c', '#fff3b0', '#ff4d6d', '#ffb703'];
+    var n = 46;
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement('i');
+      var ang = (Math.PI * 2 * i) / n + Math.random() * 0.15;
+      var dist = 70 + Math.random() * 90;
+      el.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      el.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+      var c = colors[i % colors.length];
+      el.style.background = c;
+      el.style.boxShadow = '0 0 8px ' + c;
+      el.style.animationDelay = (Math.random() * 0.18).toFixed(2) + 's';
+      if (i % 3 === 0) el.className = 'trail';
+      fw.appendChild(el);
+    }
+    // 第二圈，稍晚一点
+    setTimeout(function () {
+      if (!fw.parentNode) return;
+      for (var j = 0; j < 26; j++) {
+        var e2 = document.createElement('i');
+        var a2 = Math.random() * Math.PI * 2;
+        var d2 = 40 + Math.random() * 120;
+        e2.style.setProperty('--dx', (Math.cos(a2) * d2).toFixed(1) + 'px');
+        e2.style.setProperty('--dy', (Math.sin(a2) * d2).toFixed(1) + 'px');
+        var c2 = colors[(j + 2) % colors.length];
+        e2.style.background = c2;
+        e2.style.boxShadow = '0 0 6px ' + c2;
+        e2.style.width = e2.style.height = '4px';
+        e2.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+        fw.appendChild(e2);
+      }
+    }, 420);
+  }
+
+  function onEggClick(eggId) {
+    var eg = null;
+    for (var i = 0; i < EGGS.length; i++) if (EGGS[i].id === eggId) eg = EGGS[i];
+    if (!eg) return;
+    if (eggFound.indexOf(eggId) >= 0) return;
+
+    // 已经触发过 2 个 → 第三个飞走
+    if (eggFound.length >= 2) {
+      toast('第三个彩蛋飞走咯');
+      flyAway(eggId);
+      return;
+    }
+
+    eggFound.push(eggId);
+    try { localStorage.setItem(EGG_KEY, JSON.stringify(eggFound)); } catch (e) {}
+    updateEggStatus();
+
+    // 触发的这个彩蛋消失（已找到）
+    var em = eggMarkers[eggId];
+    if (em) { try { map.removeLayer(em); } catch (e) {} delete eggMarkers[eggId]; }
+
+    document.getElementById('eggReward').textContent = eg.reward;
+    var thirdLine = document.getElementById('eggThird');
+    var modal = document.getElementById('eggModal');
+    modal.classList.add('open');
+    burstFireworks();
+
+    if (eggFound.length >= 2) {
+      thirdLine.classList.add('show');
+      // 第三个飞走
+      EGGS.forEach(function (x) {
+        if (eggFound.indexOf(x.id) < 0) flyAway(x.id);
+      });
+    } else {
+      thirdLine.classList.remove('show');
+    }
+  }
+
+  function closeEggModal() {
+    document.getElementById('eggModal').classList.remove('open');
+    document.getElementById('fw').innerHTML = '';
+  }
+  document.getElementById('eggModalClose').addEventListener('click', closeEggModal);
+  document.getElementById('eggModal').addEventListener('click', function (e) {
+    if (e.target === this) closeEggModal();
+  });
+
+  // 彩蛋玩法面板
+  function openEggPanel() { document.getElementById('eggPanel').classList.add('open'); }
+  function closeEggPanel() { document.getElementById('eggPanel').classList.remove('open'); }
+  document.getElementById('eggBtn').addEventListener('click', openEggPanel);
+  document.getElementById('eggPanelClose').addEventListener('click', closeEggPanel);
+  document.getElementById('eggPanel').addEventListener('click', function (e) {
+    if (e.target === this) closeEggPanel();
   });
 
   // 缩放分级：标记点大小 + 放大到一定级别时显示照片
@@ -527,11 +774,6 @@
     var q = document.getElementById('pquote');
     q.textContent = p.quote || '（还没写一句话）';
     q.className = 'quote' + (p.quote ? '' : ' empty');
-
-    document.getElementById('navAmap').href =
-      'https://uri.amap.com/marker?position=' + p.lng + ',' + p.lat + '&name=' + encodeURIComponent(p.name) + '&coordinate=gaode&callnative=1';
-    document.getElementById('navBaidu').href =
-      'https://api.map.baidu.com/marker?location=' + p.lat + ',' + p.lng + '&title=' + encodeURIComponent(p.name) + '&content=' + encodeURIComponent(p.name) + '&output=html&coord_type=gcj02';
 
     sheet.classList.add('open');
     sheet.style.transform = 'translateY(0)';
