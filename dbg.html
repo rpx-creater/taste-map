@@ -464,6 +464,7 @@ try {
   });
 
 
+  document.title='S1-before-egg';
   // ================= 彩蛋 =================
   // 3 个彩蛋藏在标记密集处，外观与普通标记一致；只能触发 2 个，第 2 个触发后第 3 个飞走。
   var EGGS = [
@@ -618,6 +619,7 @@ try {
     if (e.target === this) closeEggPanel();
   });
 
+  document.title='S2-egg-done';
   // 缩放分级：标记点大小 + 放大到一定级别时显示照片
   function updateZoomClass() {
     var z = map.getZoom();
@@ -666,6 +668,7 @@ try {
   if (bounds.isValid()) map.fitBounds(bounds, { padding: [70, 70], maxZoom: 12 });
 
 
+  document.title='S3-zoom-done';
   // ---------- 照片轮播 ----------
   function renderPhotos(box, files, alt) {
     box.innerHTML = '';
@@ -751,6 +754,7 @@ try {
     }, { passive: true });
   }
 
+  document.title='S4-renderPhotos-done';
   // ---------- 卡片 ----------
 
   function openPlace(id) {
@@ -807,6 +811,7 @@ try {
   // 点地图空白处也可关闭卡片
   map.on('click', function () { if (sheetOpen) closeSheet(); });
 
+  document.title='S5-openPlace-done';
   // ---------- 列表 ----------
   const drawer = document.getElementById('drawer');
   const plist = document.getElementById('plist');
@@ -830,7 +835,8 @@ try {
     drawer.classList.remove('open');
   });
 
-  document.getElementById('total').textContent = PLACES.length;
+  document.title='S6-list-done';
+  var __totalEl = document.getElementById('total'); if (__totalEl) __totalEl.textContent = PLACES.length;  document.getElementById('total').textContent = PLACES.length;
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -883,8 +889,7 @@ try {
   }
 })();
 
-} catch(err) { document.title = 'ERR: ' + err.message + ' @ ' + (err.stack||'').split('
-')[1]; }
+} catch(err) { document.title = 'ERR: ' + err.message; }
 </script>
 <script>
 // 背景音乐（独立脚本，避免受主脚本影响）
