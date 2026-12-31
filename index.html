@@ -231,7 +231,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231h"></script>
+<script src="data.js?v=20261231i"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -290,8 +290,8 @@
   // 缩放分级：标记点大小 + 放大到一定级别时显示照片
   function updateZoomClass() {
     var z = map.getZoom();
-    // 照片阈值：14 级起就换成圆形照片针（比之前的 15 更低）
-    var cls = z <= 10 ? 'lo' : (z <= 12 ? 'mid' : (z <= 13 ? 'big' : 'photo'));
+    // 照片阈值：13 级起就换成圆形照片针
+    var cls = z <= 10 ? 'lo' : (z <= 11 ? 'mid' : (z <= 12 ? 'big' : 'photo'));
     // 以 11 级为基准：z<=7 → 0.72；此后每 +1 级 0.16，最高 2.4
     var raw = 0.72 + Math.max(0, z - 7) * 0.16;
     if (raw > 2.4) raw = 2.4;
