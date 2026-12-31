@@ -7,7 +7,11 @@ window.PLACES = [
     "lat": 23.014542,
     "lng": 113.097156,
     "fullAddress": "佛山市禅城区季华四路佛山创意园23栋7楼712号",
-    "photo": "",
+    "photos": [
+      "p01_1.jpg",
+      "p01_2.jpg"
+    ],
+    "photo": "p01_1.jpg",
     "quote": ""
   },
   {
@@ -18,7 +22,12 @@ window.PLACES = [
     "lat": 23.003519,
     "lng": 113.117124,
     "fullAddress": "佛山市禅城区华远东路",
-    "photo": "",
+    "photos": [
+      "p02_1.jpg",
+      "p02_2.jpg",
+      "p02_3.jpg"
+    ],
+    "photo": "p02_1.jpg",
     "quote": ""
   },
   {
@@ -29,7 +38,12 @@ window.PLACES = [
     "lat": 23.095248,
     "lng": 113.272241,
     "fullAddress": "广州市海珠区江南西路23号2层(绿茵阁江南西店)",
-    "photo": "",
+    "photos": [
+      "p03_1.jpg",
+      "p03_2.jpg",
+      "p03_3.jpg"
+    ],
+    "photo": "p03_1.jpg",
     "quote": ""
   },
   {
@@ -40,7 +54,13 @@ window.PLACES = [
     "lat": 23.063397,
     "lng": 113.302551,
     "fullAddress": "广州市海珠区南洲街道南洲路216号后座南洲之芯创驿园西区",
-    "photo": "",
+    "photos": [
+      "p04_1.jpg",
+      "p04_2.jpg",
+      "p04_3.jpg",
+      "p04_4.jpg"
+    ],
+    "photo": "p04_1.jpg",
     "quote": ""
   },
   {
@@ -51,7 +71,12 @@ window.PLACES = [
     "lat": 23.110325,
     "lng": 113.257725,
     "fullAddress": "广州市越秀区长堤大马路169号",
-    "photo": "",
+    "photos": [
+      "p05_1.jpg",
+      "p05_2.jpg",
+      "p05_3.jpg"
+    ],
+    "photo": "p05_1.jpg",
     "quote": ""
   },
   {
@@ -62,7 +87,11 @@ window.PLACES = [
     "lat": 22.53317,
     "lng": 114.05406,
     "fullAddress": "深圳市福田区福华三路268号星河COCO Park一期L1",
-    "photo": "",
+    "photos": [
+      "p06_1.jpg",
+      "p06_2.jpg"
+    ],
+    "photo": "p06_1.jpg",
     "quote": ""
   },
   {
@@ -73,7 +102,11 @@ window.PLACES = [
     "lat": 22.695143,
     "lng": 114.219579,
     "fullAddress": "深圳市龙岗区大运天地南区 去茶山",
-    "photo": "",
+    "photos": [
+      "p07_1.jpg",
+      "p07_2.jpg"
+    ],
+    "photo": "p07_1.jpg",
     "quote": ""
   },
   {
@@ -84,7 +117,13 @@ window.PLACES = [
     "lat": 23.091993,
     "lng": 113.246669,
     "fullAddress": "广州市荔湾区达江路162号聚龙湾太古里E区6栋E06号 COMMUNE MUSEUM幻师",
-    "photo": "",
+    "photos": [
+      "p08_1.jpg",
+      "p08_2.jpg",
+      "p08_3.jpg",
+      "p08_4.jpg"
+    ],
+    "photo": "p08_1.jpg",
     "quote": ""
   },
   {
@@ -95,7 +134,12 @@ window.PLACES = [
     "lat": 23.100133,
     "lng": 113.261269,
     "fullAddress": "广州市海珠区润田街3-9号 (待核对)",
-    "photo": "",
+    "photos": [
+      "p09_1.jpg",
+      "p09_2.jpg",
+      "p09_3.jpg"
+    ],
+    "photo": "p09_1.jpg",
     "quote": ""
   },
   {
@@ -106,7 +150,12 @@ window.PLACES = [
     "lat": 22.55075,
     "lng": 114.10245,
     "fullAddress": "深圳市福田区园岭新村23栋105室 (527cake&coffee，待核对)",
-    "photo": "",
+    "photos": [
+      "p10_1.jpg",
+      "p10_2.jpg",
+      "p10_3.jpg"
+    ],
+    "photo": "p10_1.jpg",
     "quote": ""
   },
   {
@@ -117,7 +166,11 @@ window.PLACES = [
     "lat": 22.53301,
     "lng": 114.05949,
     "fullAddress": "深圳市福田区皇庭广场L2 荣幸客家菜",
-    "photo": "",
+    "photos": [
+      "p11_1.jpg",
+      "p11_2.jpg"
+    ],
+    "photo": "p11_1.jpg",
     "quote": ""
   },
   {
@@ -128,7 +181,11 @@ window.PLACES = [
     "lat": 22.936975,
     "lng": 113.377425,
     "fullAddress": "广东省广州市番禺区粤顺得水牛奶皇后",
-    "photo": "",
+    "photos": [
+      "p12_1.jpg",
+      "p12_2.jpg"
+    ],
+    "photo": "p12_1.jpg",
     "quote": ""
   },
   {
@@ -139,7 +196,11 @@ window.PLACES = [
     "lat": 23.12006,
     "lng": 113.311901,
     "fullAddress": "广州市越秀区五羊邨 阿强家川菜",
-    "photo": "",
+    "photos": [
+      "p13_1.jpg",
+      "p13_2.jpg"
+    ],
+    "photo": "p13_1.jpg",
     "quote": ""
   },
   {
@@ -150,29 +211,39 @@ window.PLACES = [
     "lat": 23.12007,
     "lng": 113.29209,
     "fullAddress": "广州市越秀区东华东路市场南街10号103",
-    "photo": "",
+    "photos": [
+      "p14_1.jpg",
+      "p14_2.jpg"
+    ],
+    "photo": "p14_1.jpg",
     "quote": ""
   },
   {
     "id": "p15",
-    "name": "A seed",
-    "area": "广州",
-    "city": "广州",
-    "lat": 23.126933,
-    "lng": 113.258907,
-    "fullAddress": "广州市越秀区福泉街27号 A Seed菓子店",
-    "photo": "",
-    "quote": ""
-  },
-  {
-    "id": "p16",
     "name": "楸楸·Patisserie·法甜咖啡",
     "area": "惠吉西二坊店",
     "city": "广州",
     "lat": 23.126325,
     "lng": 113.259425,
     "fullAddress": "广州市越秀区惠吉西路23号101 楸楸QiuQiu",
-    "photo": "",
+    "photos": [
+      "p15_1.jpg"
+    ],
+    "photo": "p15_1.jpg",
+    "quote": ""
+  },
+  {
+    "id": "p16",
+    "name": "A seed",
+    "area": "广州",
+    "city": "广州",
+    "lat": 23.126933,
+    "lng": 113.258907,
+    "fullAddress": "广州市越秀区福泉街27号 A Seed菓子店",
+    "photos": [
+      "p16_1.jpg"
+    ],
+    "photo": "p16_1.jpg",
     "quote": ""
   },
   {
@@ -183,7 +254,11 @@ window.PLACES = [
     "lat": 22.998452,
     "lng": 113.139894,
     "fullAddress": "佛山市禅城区石湾镇街道湖明街8号首层P41号",
-    "photo": "",
+    "photos": [
+      "p17_1.jpg",
+      "p17_2.jpg"
+    ],
+    "photo": "p17_1.jpg",
     "quote": ""
   },
   {
@@ -194,7 +269,11 @@ window.PLACES = [
     "lat": 22.726211,
     "lng": 114.271231,
     "fullAddress": "深圳市龙岗区龙岗大道6037号华策大厦A座",
-    "photo": "",
+    "photos": [
+      "p18_1.jpg",
+      "p18_2.jpg"
+    ],
+    "photo": "p18_1.jpg",
     "quote": ""
   },
   {
@@ -205,7 +284,11 @@ window.PLACES = [
     "lat": 23.116467,
     "lng": 113.265161,
     "fullAddress": "广州市越秀区起义路维新横5号(口袋公园入口)",
-    "photo": "",
+    "photos": [
+      "p19_1.jpg",
+      "p19_2.jpg"
+    ],
+    "photo": "p19_1.jpg",
     "quote": ""
   },
   {
@@ -216,7 +299,11 @@ window.PLACES = [
     "lat": 23.122199,
     "lng": 113.270722,
     "fullAddress": "广东省广州市越秀区ManTwo Cafe(北京路分新大新百货店)北京路",
-    "photo": "",
+    "photos": [
+      "p20_1.jpg",
+      "p20_2.jpg"
+    ],
+    "photo": "p20_1.jpg",
     "quote": ""
   },
   {
@@ -227,7 +314,12 @@ window.PLACES = [
     "lat": 23.090574,
     "lng": 113.298002,
     "fullAddress": "广州市海珠区中大纺织城 潮发潮汕牛肉店",
-    "photo": "",
+    "photos": [
+      "p21_1.jpg",
+      "p21_2.jpg",
+      "p21_3.jpg"
+    ],
+    "photo": "p21_1.jpg",
     "quote": ""
   },
   {
@@ -238,7 +330,10 @@ window.PLACES = [
     "lat": 22.240741,
     "lng": 113.516967,
     "fullAddress": "珠海市香洲区岱山路乐士文化区TD05 TuMiMi (待核对)",
-    "photo": "",
+    "photos": [
+      "p22_1.jpg"
+    ],
+    "photo": "p22_1.jpg",
     "quote": ""
   },
   {
@@ -249,7 +344,12 @@ window.PLACES = [
     "lat": 23.079983,
     "lng": 113.261454,
     "fullAddress": "广州市海珠区南边路14号",
-    "photo": "",
+    "photos": [
+      "p23_1.jpg",
+      "p23_2.jpg",
+      "p23_3.jpg"
+    ],
+    "photo": "p23_1.jpg",
     "quote": ""
   },
   {
@@ -260,7 +360,11 @@ window.PLACES = [
     "lat": 23.103724,
     "lng": 113.293551,
     "fullAddress": "广州市海珠区滨江东 老碗会",
-    "photo": "",
+    "photos": [
+      "p24_1.jpg",
+      "p24_2.jpg"
+    ],
+    "photo": "p24_1.jpg",
     "quote": ""
   },
   {
@@ -271,7 +375,11 @@ window.PLACES = [
     "lat": 23.132758,
     "lng": 113.324038,
     "fullAddress": "广州市天河区天河南一路214号天环广场西塔L2层L202a-b(去茶山对面)",
-    "photo": "",
+    "photos": [
+      "p25_1.jpg",
+      "p25_2.jpg"
+    ],
+    "photo": "p25_1.jpg",
     "quote": ""
   },
   {
@@ -282,7 +390,11 @@ window.PLACES = [
     "lat": 23.10369,
     "lng": 113.292907,
     "fullAddress": "广州市海珠区滨江东路 小黄牛潮汕牛肉火锅",
-    "photo": "",
+    "photos": [
+      "p26_1.jpg",
+      "p26_2.jpg"
+    ],
+    "photo": "p26_1.jpg",
     "quote": ""
   },
   {
@@ -293,7 +405,11 @@ window.PLACES = [
     "lat": 23.103625,
     "lng": 113.293175,
     "fullAddress": "广州市海珠区滨江壹号 星巴克",
-    "photo": "",
+    "photos": [
+      "p27_1.jpg",
+      "p27_2.jpg"
+    ],
+    "photo": "p27_1.jpg",
     "quote": ""
   },
   {
@@ -304,7 +420,12 @@ window.PLACES = [
     "lat": 22.234994,
     "lng": 113.54153,
     "fullAddress": "珠海市香洲区九洲大道西2023号富华里7栋203",
-    "photo": "",
+    "photos": [
+      "p28_1.jpg",
+      "p28_2.jpg",
+      "p28_3.jpg"
+    ],
+    "photo": "p28_1.jpg",
     "quote": ""
   },
   {
@@ -315,7 +436,13 @@ window.PLACES = [
     "lat": 23.103566,
     "lng": 113.293498,
     "fullAddress": "广州市海珠区滨江东路35滨江宏岸F1层",
-    "photo": "",
+    "photos": [
+      "p29_1.jpg",
+      "p29_2.jpg",
+      "p29_3.jpg",
+      "p29_4.jpg"
+    ],
+    "photo": "p29_1.jpg",
     "quote": ""
   },
   {
@@ -326,7 +453,12 @@ window.PLACES = [
     "lat": 23.030567,
     "lng": 113.109601,
     "fullAddress": "佛山市禅城区祖庙街道建设二街103号 Mimo烘焙",
-    "photo": "",
+    "photos": [
+      "p30_1.jpg",
+      "p30_2.jpg",
+      "p30_3.jpg"
+    ],
+    "photo": "p30_1.jpg",
     "quote": ""
   },
   {
@@ -337,7 +469,11 @@ window.PLACES = [
     "lat": 23.130457,
     "lng": 113.322024,
     "fullAddress": "广州市天河区体育西路 Ma Belle",
-    "photo": "",
+    "photos": [
+      "p31_1.jpg",
+      "p31_2.jpg"
+    ],
+    "photo": "p31_1.jpg",
     "quote": ""
   },
   {
@@ -348,7 +484,11 @@ window.PLACES = [
     "lat": 23.090536,
     "lng": 113.245296,
     "fullAddress": "广州市荔湾区芳村大道东146-2号 聚龙湾太古里 裕莲茶楼",
-    "photo": "",
+    "photos": [
+      "p32_1.jpg",
+      "p32_2.jpg"
+    ],
+    "photo": "p32_1.jpg",
     "quote": ""
   },
   {
@@ -359,7 +499,10 @@ window.PLACES = [
     "lat": 23.132117,
     "lng": 113.325186,
     "fullAddress": "广州市天河区天河路天环广场B1层B160号 裕莲茶楼",
-    "photo": "",
+    "photos": [
+      "p33_1.jpg"
+    ],
+    "photo": "p33_1.jpg",
     "quote": ""
   }
 ];
