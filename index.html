@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232h"></script>
+<script src="data.js?v=20261232i"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -481,6 +481,7 @@
   }
 
   function closeSheet() {
+    window.__closeCalls = (window.__closeCalls||0)+1;
     sheet.classList.remove('open');
     sheet.style.transform = '';
     sheet.style.display = '';
