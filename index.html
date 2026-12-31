@@ -403,7 +403,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261233b"></script>
+<script src="data.js?v=20261233c"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -472,7 +472,7 @@
     { id: 'eggC', num: 32, lat: 23.13205, lng: 113.32460, thumb: 'p32_1_t.jpg',
       reward: '一个你可以留一年的愿望。' }
   ];
-  var EGG_KEY = 'taste-map-eggs-v1';
+  var EGG_KEY = 'taste-map-eggs-v2';
   var eggFound = [];
   try { eggFound = JSON.parse(localStorage.getItem(EGG_KEY) || '[]'); } catch (e) { eggFound = []; }
 
@@ -630,14 +630,16 @@
     }
     // 仅在“是否显示照片”这一状态真正变化时才重建图标，避免缩放时反复 setIcon 卡住地图
     var photoMode = (cls === 'photo');
-    if (markers._photoMode !== photoMode) {
-      markers._photoMode = photoMode;
+    if (photoModeState !== photoMode) {
+      photoModeState = photoMode;
       Object.keys(markers).forEach(function (id) {
         var mk = markers[id];
+        if (!mk || !mk._place) return;
         mk.setIcon(pinIcon(mk._idx, mk._active, !mk._place.lat, mk._place.photos && mk._place.photos[0] ? mk._place.photos[0].replace('.jpg','_t.jpg') : ''));
       });
     }
   }
+  var photoModeState = null;
   // 缩放时不要频繁改 DOM（会导致音频/页面抖动），改为缩放停止后 150ms 再更新
   var zoomTimer = null;
   map.on('zoomend', function () {
@@ -828,7 +830,6 @@
     drawer.classList.remove('open');
   });
 
-  document.getElementById('total').textContent = PLACES.length;
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
