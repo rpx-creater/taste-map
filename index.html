@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231s"></script>
+<script src="data.js?v=20261231t"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -334,45 +334,6 @@
   PLACES.forEach(function (p) { if (p.lat) bounds.extend([p.lat, p.lng]); });
   if (bounds.isValid()) map.fitBounds(bounds, { padding: [70, 70], maxZoom: 12 });
 
-
-  // ---------- 背景音乐 ----------
-  (function () {
-    var btn = document.getElementById('musicBtn');
-    var audio = document.getElementById('bgm');
-    var playing = false;
-
-    function mark(on) {
-      playing = on;
-      btn.classList.toggle('on', on);
-      btn.classList.toggle('playing', on);
-      btn.textContent = on ? '♫' : '♪';
-    }
-
-    function start() {
-      var p = audio.play();
-      if (p && p.then) {
-        p.then(function () { mark(true); }).catch(function (e) {
-          mark(false);
-          btn.title = '播放失败'; console.warn('music play failed', e);
-        });
-      } else {
-        mark(true);
-      }
-    }
-
-    window.__clicked = 0;
-    btn.addEventListener('click', function () {
-      window.__clicked++;
-      if (!playing) start();
-      else { audio.pause(); mark(false); }
-    });
-
-    audio.addEventListener('play', function () { mark(true); });
-    audio.addEventListener('pause', function () { mark(false); });
-    audio.addEventListener('error', function () {
-      btn.title = '音乐加载失败'; console.warn('music load error');
-    });
-  })();
 
   // ---------- 照片轮播 ----------
   function renderPhotos(box, files, alt) {
@@ -575,6 +536,46 @@
       }
     });
   }
+})();
+</script>
+<script>
+// 背景音乐（独立脚本，避免受主脚本影响）
+(function () {
+    var btn = document.getElementById('musicBtn');
+    var audio = document.getElementById('bgm');
+    var playing = false;
+
+    function mark(on) {
+      playing = on;
+      btn.classList.toggle('on', on);
+      btn.classList.toggle('playing', on);
+      btn.textContent = on ? '♫' : '♪';
+    }
+
+    function start() {
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(function () { mark(true); }).catch(function (e) {
+          mark(false);
+          btn.title = '播放失败'; console.warn('music play failed', e);
+        });
+      } else {
+        mark(true);
+      }
+    }
+
+    window.__clicked = 0;
+    btn.addEventListener('click', function () {
+      window.__clicked++;
+      if (!playing) start();
+      else { audio.pause(); mark(false); }
+    });
+
+    audio.addEventListener('play', function () { mark(true); });
+    audio.addEventListener('pause', function () { mark(false); });
+    audio.addEventListener('error', function () {
+      btn.title = '音乐加载失败'; console.warn('music load error');
+    });
 })();
 </script>
 </body>
