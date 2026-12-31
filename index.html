@@ -250,7 +250,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261232a"></script>
+<script src="data.js?v=20261232b"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -473,11 +473,15 @@
       'https://api.map.baidu.com/marker?location=' + p.lat + ',' + p.lng + '&title=' + encodeURIComponent(p.name) + '&content=' + encodeURIComponent(p.name) + '&output=html&coord_type=gcj02';
 
     sheet.classList.add('open');
+    sheet.style.transform = 'translateY(0)';
     sheetOpen = true;
+    // 某些浏览器在 setIcon 后会重排，下一帧再确保一次
+    requestAnimationFrame(function () { sheet.classList.add('open'); sheet.style.transform = 'translateY(0)'; });
   }
 
   document.getElementById('closeSheet').addEventListener('click', function () {
     sheet.classList.remove('open');
+    sheet.style.transform = '';
     sheetOpen = false;
   });
 
