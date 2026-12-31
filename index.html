@@ -41,21 +41,44 @@
     box-shadow:0 6px 24px rgba(0,0,0,.14);cursor:pointer
   }
 
-  /* 标记点 */
+  /* 标记点：随缩放变大；放大到一定级别时里面显示照片 */
+  .pin-wrap{width:100%;height:100%;position:relative}
   .pin{
     width:30px;height:30px;border-radius:50% 50% 50% 0;
+    transform-origin:50% 100%;
     transform:rotate(-45deg);
     background:var(--accent);
     border:2px solid #fff;
     box-shadow:0 2px 8px rgba(0,0,0,.32);
     display:flex;align-items:center;justify-content:center;
-    transition:transform .16s ease, background .16s ease;
+    overflow:hidden;
+    transition:background .16s ease, box-shadow .16s ease;
   }
   .pin span{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;font-family:ui-monospace,Menlo,monospace}
+  .pin .thumb{
+    position:absolute;inset:0;display:none;
+    background-size:cover;background-position:center;
+  }
+  .pin .thumb::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.12)}
+  .pin.noimg{background:#9a9184}
+  .pin.noimg .thumb{display:none!important}
+  .pin.noimg span{display:block!important;transform:rotate(45deg);color:#fff}
+  body[data-z="photo"] .pin.noimg{width:40px;height:40px;border-radius:50%;border:3px solid #fff}
+  body[data-z="photo"] .pin.noimg span{font-size:13px}
   .pin.empty{background:#9a9184}
-  .leaflet-marker-icon:hover .pin{transform:rotate(-45deg) scale(1.12)}
-  .pin-active{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
-  .pin-active .pin{background:var(--ink);transform:rotate(-45deg) scale(1.22)}
+  .pin-active{background:var(--ink)}
+
+  /* 缩放级别分级：z=缩放等级（由 JS 写入 body[data-z]） */
+  body[data-z="lo"] .pin{box-shadow:0 1px 5px rgba(0,0,0,.28)}
+  body[data-z="mid"] .pin{transform:rotate(-45deg) scale(1.25);box-shadow:0 3px 10px rgba(0,0,0,.32)}
+  body[data-z="big"] .pin{transform:rotate(-45deg) scale(1.55);box-shadow:0 4px 14px rgba(0,0,0,.36)}
+  body[data-z="big"] .pin span{font-size:10px}
+  body[data-z="photo"] .pin{width:46px;height:46px;transform:rotate(-45deg);border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+  body[data-z="photo"] .pin span{display:none}
+  body[data-z="photo"] .pin .thumb{display:block}
+  body[data-z="photo"] .pin-active{box-shadow:0 0 0 3px var(--accent),0 4px 16px rgba(0,0,0,.4)}
+  .pin-wrap{transition:width .18s ease,height .18s ease}
+  body[data-z="photo"] .leaflet-marker-icon .pin-wrap{width:46px;height:46px}
 
   /* 底部卡片 */
   .sheet{
@@ -203,7 +226,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=20261231f"></script>
+<script src="data.js?v=20261231g"></script>
 <script>
 (function () {
   const PLACES = window.PLACES || [];
@@ -235,10 +258,11 @@
   const markers = {};
   let activeId = null;
 
-  function pinIcon(idx, active, empty) {
+  function pinIcon(idx, active, empty, thumb) {
+    var th = thumb ? '<div class="thumb" style="background-image:url(\'images/' + thumb + '\')"></div>' : '';
     return L.divIcon({
       className: '',
-      html: '<div class="pin' + (empty ? ' empty' : '') + '"><span>' + idx + '</span></div>',
+      html: '<div class="pin-wrap"><div class="pin' + (active ? ' pin-active' : '') + (empty ? ' empty' : '') + (thumb ? '' : ' noimg') + '"><span>' + idx + '</span>' + th + '</div></div>',
       iconSize: [30, 42],
       iconAnchor: [15, 42]
     });
@@ -247,7 +271,7 @@
   PLACES.forEach(function (p, i) {
     const idx = i + 1;
     const pos = [p.lat, p.lng];
-    const m = L.marker(pos, { icon: pinIcon(idx, false, !p.lat) });
+    const m = L.marker(pos, { icon: pinIcon(idx, false, !p.lat, p.photos && p.photos[0]), zIndexOffset: 0 });
     m.on('click', function (e) {
       if (document.body.classList.contains('editing')) return;
       openPlace(p.id);
@@ -257,6 +281,34 @@
     m._idx = idx;
     markers[p.id] = m;
   });
+
+  // 缩放分级：标记点大小 + 放大到一定级别时显示照片
+  function updateZoomClass() {
+    var z = map.getZoom();
+    var cls = z <= 10 ? 'lo' : (z <= 12 ? 'mid' : (z <= 14 ? 'big' : 'photo'));
+    if (document.body.getAttribute('data-z') !== cls) {
+      document.body.setAttribute('data-z', cls);
+    }
+    // 放大后把标记图锚点对齐中心（圆形照片针），避免偏移
+    if (cls === 'photo') {
+      Object.keys(markers).forEach(function (id) {
+        var mk = markers[id];
+        mk.options.icon.options.iconAnchor = [23, 23];
+        mk.options.icon.options.iconSize = [46, 46];
+        mk.setIcon(mk.options.icon);
+      });
+    } else if (markers._anchorRestored !== cls) {
+      Object.keys(markers).forEach(function (id) {
+        var mk = markers[id];
+        mk.options.icon.options.iconAnchor = [15, 42];
+        mk.options.icon.options.iconSize = [30, 42];
+        mk.setIcon(mk.options.icon);
+      });
+      markers._anchorRestored = cls;
+    }
+  }
+  map.on('zoomend', updateZoomClass);
+  updateZoomClass();
 
   var bounds = L.latLngBounds([]);
   PLACES.forEach(function (p) { if (p.lat) bounds.extend([p.lat, p.lng]); });
@@ -355,11 +407,11 @@
     if (!p) return;
     if (activeId) {
       var old = markers[activeId];
-      if (old) old.setIcon(pinIcon(old._idx, false, !old._place.lat));
+      if (old) old.setIcon(pinIcon(old._idx, false, !old._place.lat, old._place.photos && old._place.photos[0]));
     }
     activeId = id;
     var mk = markers[id];
-    if (mk) mk.setIcon(pinIcon(mk._idx, true, !mk._place.lat));
+    if (mk) mk.setIcon(pinIcon(mk._idx, true, !mk._place.lat, mk._place.photos && mk._place.photos[0]));
 
     if (mk) {
       map.panTo([p.lat, p.lng], { animate: true });
