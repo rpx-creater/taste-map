@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1b1a17">
+<title>我们吃过的 31 家 · 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --ink:#1b1a17;
+    --paper:#faf7f2;
+    --line:rgba(27,26,23,.14);
+    --accent:#c8472f;
+    --muted:rgba(27,26,23,.56);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+  #map{position:fixed;inset:0;background:#e8e2d7}
+
+  /* 顶部标题 */
+  .topbar{
+    position:fixed;left:0;right:0;top:0;z-index:900;
+    padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+    background:linear-gradient(to bottom,rgba(250,247,242,.96),rgba(250,247,242,.78) 70%,rgba(250,247,242,0));
+    pointer-events:none;
+  }
+  .topbar h1{margin:0;font-size:17px;font-weight:700;letter-spacing:.02em}
+  .topbar p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .topbar .count{color:var(--accent);font-weight:600}
+
+  /* 底部列表条 */
+  .listbtn{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(18px + env(safe-area-inset-bottom));z-index:950;
+    border:1px solid var(--line);background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-radius:999px;
+    padding:11px 20px;font-size:14px;font-weight:600;color:var(--ink);
+    box-shadow:0 6px 24px rgba(0,0,0,.14);cursor:pointer
+  }
+
+  /* 标记点 */
+  .pin{
+    width:30px;height:30px;border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    background:var(--accent);
+    border:2px solid #fff;
+    box-shadow:0 2px 8px rgba(0,0,0,.32);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .16s ease, background .16s ease;
+  }
+  .pin span{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;font-family:ui-monospace,Menlo,monospace}
+  .pin.empty{background:#9a9184}
+  .leaflet-marker-icon:hover .pin{transform:rotate(-45deg) scale(1.12)}
+  .pin-active{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+  .pin-active .pin{background:var(--ink);transform:rotate(-45deg) scale(1.22)}
+
+  /* 底部卡片 */
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:1000;
+    transform:translateY(110%);transition:transform .28s cubic-bezier(.22,.8,.24,1);
+    max-height:82vh;display:flex;flex-direction:column;
+    background:var(--paper);border-radius:20px 20px 0 0;
+    box-shadow:0 -8px 40px rgba(0,0,0,.22);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .sheet.open{transform:translateY(0)}
+  .sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:10px auto 4px;flex:0 0 auto}
+  .sheet .close{
+    position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;
+    border:none;background:rgba(27,26,23,.08);color:var(--ink);font-size:18px;line-height:1;cursor:pointer
+  }
+  .sheet-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 18px 22px}
+  .photo{
+    width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+    background:#ece6dc;margin:8px 0 14px;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:13px
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .name{font-size:19px;font-weight:700;line-height:1.35;margin:0 34px 6px 0}
+  .area{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .quote{
+    font-size:15.5px;line-height:1.7;margin:0 0 16px;
+    padding-left:12px;border-left:3px solid var(--accent);
+    color:var(--ink)
+  }
+  .quote.empty{color:var(--muted);font-style:italic;border-left-color:var(--line)}
+  .navrow{display:flex;gap:10px;flex-wrap:wrap}
+  .navrow a{
+    flex:1;min-width:110px;text-align:center;text-decoration:none;
+    padding:11px 8px;border-radius:12px;font-size:13.5px;font-weight:600;
+    border:1px solid var(--line);color:var(--ink);background:#fff
+  }
+  .navrow a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* 列表抽屉 */
+  .drawer{
+    position:fixed;inset:0;z-index:1100;background:var(--paper);
+    transform:translateY(100%);transition:transform .3s cubic-bezier(.22,.8,.24,1);
+    display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateY(0)}
+  .drawer header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)
+  }
+  .drawer header h2{margin:0;font-size:16px}
+  .drawer header button{border:none;background:rgba(27,26,23,.08);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .drawer ul{list-style:none;margin:0;padding:6px 0 40px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .drawer li{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+  .drawer li .num{
+    flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:ui-monospace,Menlo,monospace
+  }
+  .drawer li .t{flex:1;min-width:0}
+  .drawer li .t b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drawer li .t small{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drawer li .th{flex:0 0 44px;height:44px;border-radius:10px;background:#ece6dc;overflow:hidden}
+  .drawer li .th img{width:100%;height:100%;object-fit:cover}
+
+  /* 编辑模式面板 */
+  .editbar{
+    position:fixed;left:0;right:0;top:0;z-index:1200;display:none;
+    background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;font-size:12.5px;line-height:1.5;
+  }
+  body.editing .editbar{display:block}
+  body.editing .topbar{display:none}
+  .editbar b{color:#ffd7a8}
+  .editbar .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .editbar button{
+    border:none;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer;
+    background:rgba(255,255,255,.16);color:#fff
+  }
+  .editbar button.primary{background:#ffd7a8;color:var(--ink)}
+  .editbar textarea{
+    width:100%;height:120px;margin-top:8px;border-radius:8px;border:none;padding:8px;
+    font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink)
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="topbar">
+  <h1>我们吃过的 <span class="count" id="total">31</span> 家</h1>
+  <p>2026 · 和罗开临一起 · 点地图上的标记看看</p>
+</div>
+
+<button class="listbtn" id="openList">☰ 全部地方</button>
+
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <button class="close" id="closeSheet" aria-label="关闭">×</button>
+  <div class="sheet-body">
+    <div class="photo" id="photo"></div>
+    <h2 class="name" id="pname"></h2>
+    <p class="area" id="parea"></p>
+    <p class="quote" id="pquote"></p>
+    <div class="navrow">
+      <a class="primary" id="navAmap" target="_blank" rel="noopener">高德导航</a>
+      <a id="navBaidu" target="_blank" rel="noopener">百度地图</a>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <header>
+    <h2>全部地方</h2>
+    <button id="closeList">关闭</button>
+  </header>
+  <ul id="plist"></ul>
+</div>
+
+<div class="editbar" id="editbar">
+  <div>编辑坐标：拖动标记到正确位置（下拉可查看已保存结果）</div>
+  <div class="row">
+    <button class="primary" id="copyCoords">复制坐标 JSON</button>
+    <button id="saveLocal">暂存到本机</button>
+    <button id="exitEdit">退出编辑</button>
+  </div>
+  <textarea id="coordsOut" readonly></textarea>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  const PLACES = window.PLACES || [];
+  const AMAP_KEY = window.AMAP_WEB_KEY || '';
+
+  // ---------- 地图 ----------
+  const map = L.map('map', {
+    zoomControl: false,
+    attributionControl: false,
+    preferCanvas: true
+  }).setView([23.13, 113.4], 9);
+
+  L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+    subdomains: '1234',
+    minZoom: 3,
+    maxZoom: 18,
+    attribution: '© 高德地图'
+  }).addTo(map);
+
+  L.control.zoom({ position: 'topright' }).addTo(map);
+  L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
+
+  // 存储坐标（编辑模式下可改）
+  const STORE_KEY = 'taste-map-coords-v1';
+  let overrides = {};
+  try { overrides = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+
+  const markers = {};
+  let activeId = null;
+
+  function pinIcon(idx, active, empty) {
+    return L.divIcon({
+      className: '',
+      html: '<div class="pin' + (empty ? ' empty' : '') + '"><span>' + idx + '</span></div>',
+      iconSize: [30, 42],
+      iconAnchor: [15, 42]
+    });
+  }
+
+  PLACES.forEach(function (p, i) {
+    const idx = i + 1;
+    const pos = [p.lat, p.lng];
+    const m = L.marker(pos, { icon: pinIcon(idx, false, !p.lat) });
+    m.on('click', function (e) {
+      if (document.body.classList.contains('editing')) return;
+      openPlace(p.id);
+    });
+    m.addTo(map);
+    m._place = p;
+    m._idx = idx;
+    markers[p.id] = m;
+  });
+
+  var bounds = L.latLngBounds([]);
+  PLACES.forEach(function (p) { if (p.lat) bounds.extend([p.lat, p.lng]); });
+  if (bounds.isValid()) map.fitBounds(bounds, { padding: [70, 70], maxZoom: 12 });
+
+  // ---------- 卡片 ----------
+  const sheet = document.getElementById('sheet');
+  let sheetOpen = false;
+
+  function openPlace(id) {
+    const p = PLACES.find(function (x) { return x.id === id; });
+    if (!p) return;
+    if (activeId) {
+      var old = markers[activeId];
+      if (old) old.setIcon(pinIcon(old._idx, false, !old._place.lat));
+    }
+    activeId = id;
+    var mk = markers[id];
+    if (mk) mk.setIcon(pinIcon(mk._idx, true, !mk._place.lat));
+
+    if (mk) {
+      map.panTo([p.lat, p.lng], { animate: true });
+    }
+
+    var photo = document.getElementById('photo');
+    photo.innerHTML = '';
+    if (p.photo) {
+      var img = document.createElement('img');
+      img.src = 'images/' + p.photo;
+      img.alt = p.name;
+      img.loading = 'lazy';
+      photo.appendChild(img);
+    } else {
+      photo.textContent = '照片待补';
+    }
+
+    document.getElementById('pname').textContent = p.name + (p.area ? '（' + p.area + '）' : '');
+    document.getElementById('parea').textContent = (p.city || '') + (p.fullAddress ? ' · ' + p.fullAddress : '');
+    var q = document.getElementById('pquote');
+    q.textContent = p.quote || '（还没写一句话）';
+    q.className = 'quote' + (p.quote ? '' : ' empty');
+
+    document.getElementById('navAmap').href =
+      'https://uri.amap.com/marker?position=' + p.lng + ',' + p.lat + '&name=' + encodeURIComponent(p.name) + '&coordinate=gaode&callnative=1';
+    document.getElementById('navBaidu').href =
+      'https://api.map.baidu.com/marker?location=' + p.lat + ',' + p.lng + '&title=' + encodeURIComponent(p.name) + '&content=' + encodeURIComponent(p.name) + '&output=html&coord_type=gcj02';
+
+    sheet.classList.add('open');
+    sheetOpen = true;
+  }
+
+  document.getElementById('closeSheet').addEventListener('click', function () {
+    sheet.classList.remove('open');
+    sheetOpen = false;
+  });
+
+  // ---------- 列表 ----------
+  const drawer = document.getElementById('drawer');
+  const plist = document.getElementById('plist');
+  PLACES.forEach(function (p, i) {
+    var li = document.createElement('li');
+    li.innerHTML =
+      '<div class="num">' + (i + 1) + '</div>' +
+      '<div class="t"><b>' + escapeHtml(p.name) + '</b><small>' + escapeHtml((p.city || '') + (p.area ? ' · ' + p.area : '')) + '</small></div>' +
+      '<div class="th">' + (p.photo ? '<img src="images/' + p.photo + '" alt="">' : '') + '</div>';
+    li.addEventListener('click', function () {
+      drawer.classList.remove('open');
+      openPlace(p.id);
+    });
+    plist.appendChild(li);
+  });
+
+  document.getElementById('openList').addEventListener('click', function () {
+    drawer.classList.add('open');
+  });
+  document.getElementById('closeList').addEventListener('click', function () {
+    drawer.classList.remove('open');
+  });
+
+  document.getElementById('total').textContent = PLACES.length;
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ---------- 编辑模式：?edit=1 ----------
+  var edit = /[?&]edit=1/.test(location.search);
+  if (edit) {
+    document.body.classList.add('editing');
+    document.getElementById('openList').style.display = 'none';
+    map.setView([23.13, 113.4], 9);
+  }
+
+  document.getElementById('copyCoords').addEventListener('click', function () {
+    var out = {};
+    PLACES.forEach(function (p) {
+      var m = markers[p.id];
+      var ll = m.getLatLng();
+      out[p.id] = { lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6) };
+    });
+    document.getElementById('coordsOut').value = JSON.stringify(out, null, 0);
+    document.getElementById('coordsOut').select();
+    try { document.execCommand('copy'); } catch (e) {}
+  });
+
+  document.getElementById('saveLocal').addEventListener('click', function () {
+    var out = {};
+    PLACES.forEach(function (p) {
+      var m = markers[p.id];
+      var ll = m.getLatLng();
+      out[p.id] = { lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6) };
+    });
+    localStorage.setItem(STORE_KEY, JSON.stringify(out));
+    alert('已暂存到本机浏览器');
+  });
+
+  document.getElementById('exitEdit').addEventListener('click', function () {
+    document.body.classList.remove('editing');
+  });
+
+  // 应用本机暂存坐标
+  if (edit && overrides) {
+    PLACES.forEach(function (p) {
+      if (overrides[p.id] && markers[p.id]) {
+        markers[p.id].setLatLng([overrides[p.id].lat, overrides[p.id].lng]);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
