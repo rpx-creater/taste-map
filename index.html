@@ -17,6 +17,8 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
   #map{position:fixed;inset:0;background:#e8e2d7}
+  /* 让底图淡一点，标记更突出 */
+  #map .leaflet-tile-pane{filter:grayscale(.75) contrast(.78) brightness(1.16) saturate(.55);opacity:.62}
 
   /* 顶部标题 */
   .topbar{
@@ -197,6 +199,7 @@
 
   L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
     subdomains: '1234',
+    className: 'basemap-tiles',
     minZoom: 3,
     maxZoom: 18,
     attribution: '© 高德地图'
